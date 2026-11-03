@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- URL field background: one step darker than the panel in light mode
+     (surfaceContainerHigh) and one step darker in dark mode
+     (surfaceContainerLow, the dark-mode ladder is inverted). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="?attr/colorSurfaceContainerHigh" />
+</selector>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Markdowner</string>
+    <string name="url_hint">Enter a URL</string>
+    <string name="action_front_matter">Include front matter</string>
+    <string name="action_image">Include images in page</string>
+    <string name="action_excerpt">Include excerpt</string>
+    <string name="action_body">Include body</string>
+    <string name="action_preview">Show preview</string>
+    <string name="action_convert">Convert</string>
+    <string name="action_share">Share</string>
+    <string name="action_save">Save</string>
+    <string name="saved_toast">Saved to %s</string>
+    <string name="recent_title">Recent conversions</string>
+    <string name="recent_clear">Clear</string>
+    <string name="share_chooser">Share markdown</string>
+</resources>

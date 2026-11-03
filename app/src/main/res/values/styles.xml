@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- URL input: a filled field darker than the panel in light mode
+         (surfaceContainerHighest), with no visible stroke. -->
+    <style name="Widget.Markdowner.TextInputLayout.Url" parent="Widget.Material3.TextInputLayout.FilledBox">
+        <item name="boxBackgroundColor">?attr/colorSurfaceContainerHighest</item>
+        <item name="boxStrokeWidth">0dp</item>
+        <item name="boxStrokeWidthFocused">0dp</item>
+    </style>
+
+    <!-- Top bar: darkened against the surfaceContainer panel in light mode. -->
+    <style name="Widget.Markdowner.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">?attr/colorSurfaceContainerHighest</item>
+    </style>
+</resources>

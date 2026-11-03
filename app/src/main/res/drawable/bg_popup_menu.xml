@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Popup menu background: rounded panel over a gentle stepped shadow,
+     kept as subtle as the FAB elevation shadow. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="16dp" />
+            <solid android:color="#0A000000" />
+        </shape>
+    </item>
+    <item
+        android:bottom="1dp"
+        android:end="1dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="16dp" />
+            <solid android:color="#12000000" />
+        </shape>
+    </item>
+    <item
+        android:bottom="2dp"
+        android:end="2dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="16dp" />
+            <!-- Slightly more chromatic than the surfaceContainer panel so
+                 the menu reads as its own layer in light and dark themes. -->
+            <solid android:color="?attr/colorSurfaceVariant" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark mode: surfaceContainerLow is darker than the surfaceContainer
+         panel, keeping the field recessed without a border. -->
+    <style name="Widget.Markdowner.TextInputLayout.Url" parent="Widget.Material3.TextInputLayout.FilledBox">
+        <item name="boxBackgroundColor">?attr/colorSurfaceContainerLow</item>
+        <item name="boxStrokeWidth">0dp</item>
+        <item name="boxStrokeWidthFocused">0dp</item>
+    </style>
+
+    <!-- Dark mode: the bar already reads darker than the panel; keep panel tone. -->
+    <style name="Widget.Markdowner.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">?attr/colorSurfaceContainer</item>
+    </style>
+</resources>
