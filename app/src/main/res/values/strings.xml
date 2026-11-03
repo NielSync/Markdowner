@@ -14,4 +14,7 @@
     <string name="recent_title">Recent conversions</string>
     <string name="recent_clear">Clear</string>
     <string name="share_chooser">Share markdown</string>
+    <string name="action_about">About</string>
+    <string name="about_text">Markdowner converts any web page into clean Markdown.\n\nMarkdowner is open source — the complete source code is available on GitHub.\n\nVersion: %1$s</string>
+    <string name="about_github">View on GitHub</string>
 </resources>

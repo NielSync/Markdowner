@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.ContentValues
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
@@ -14,6 +15,7 @@ import android.view.View
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.WindowCompat
@@ -316,10 +318,30 @@ class MainActivity : AppCompatActivity() {
             R.id.action_preview -> toggleSetting(item, KEY_PREVIEW) { showPreview = it }
             R.id.action_excerpt -> toggleSetting(item, KEY_EXCERPT) { includeExcerpt = it }
             R.id.action_body -> toggleSetting(item, KEY_BODY) { includeBody = it }
+            R.id.action_about -> showAbout()
             else -> return super.onOptionsItemSelected(item)
         }
         updateMarkdown()
         return true
+    }
+
+    private fun showAbout() {
+        val version = runCatching {
+            packageManager.getPackageInfo(packageName, 0).versionName
+        }.getOrNull().orEmpty()
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.app_name))
+            .setMessage(getString(R.string.about_text, version))
+            .setPositiveButton(R.string.about_github) { _, _ ->
+                startActivity(
+                    Intent(
+                        Intent.ACTION_VIEW,
+                        Uri.parse("https://github.com/NielSync/Markdowner"),
+                    )
+                )
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     private fun toggleSetting(item: MenuItem, key: String, apply: (Boolean) -> Unit) {
