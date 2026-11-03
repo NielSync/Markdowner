@@ -69,9 +69,9 @@ starts faster, and never blocks its UI on heavy parsing.
 - **~2.1 MB** release APK — no Flutter engine, no WebView, no bundlers; just
   Kotlin, Material Components, OkHttp, Jsoup, Readability4J, CopyDown, and
   Markwon, R8-minified with resource shrinking.
-- Release-only builds: every APK is R8-minified and installable, and each build
-  is uniquely stamped (`versionCode` increases with every build, `versionName`
-  carries the build timestamp) so installs are always trackable and upgradable.
+- Release-only builds: every APK is R8-minified and installable. Versioning is
+  conventional — a semantic `versionName` (`1.2.0`), with `versionCode` derived
+  from it so newer versions always upgrade cleanly.
 - Privacy-first: no analytics, no tracking, no accounts. The only permission on
   modern Android is network access.
 
