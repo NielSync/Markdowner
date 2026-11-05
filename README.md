@@ -1,99 +1,71 @@
-# Markdowner
+# 📄 Markdowner
 
-Convert any web page into clean Markdown on your Android device — clip articles,
-save them as `.md` files, and share them anywhere.
+<p align="center">
+  <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 8.0+">
+  <img src="https://img.shields.io/badge/Made%20with-Kotlin-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin">
+  <img src="https://img.shields.io/badge/Material%20You-dynamic%20theming-6750A4" alt="Material You">
+  <img src="https://img.shields.io/badge/APK%20size-%7E2%20MB-34A853" alt="APK size">
+</p>
 
-**Markdowner is a from-scratch Kotlin rebuild of [markdownr](https://github.com/sanzoghenzo/markdownr)**
-by [@sanzoghenzo](https://github.com/sanzoghenzo). It keeps the original's core
-idea — grab a URL, turn it into Markdown, share it — and its converter output
-format, but replaces the Flutter stack with a fully native Android
-implementation. The result is an app that is an order of magnitude smaller,
-starts faster, and never blocks its UI on heavy parsing.
+**Markdowner** turns any web page into clean, readable **Markdown** — right on your phone. 📰 ➡️ 📝
 
-## Features
+Share a link from your browser, tap **Convert**, and get a distraction-free article you can save as a `.md` file or send to any app. No ads, no accounts, no tracking — and the whole app is smaller than two photos.
 
-### Conversion
-- **URL to Markdown** — paste a link (or share one to Markdowner from any app)
-  and get clean Markdown: ATX headings, fenced code blocks with language tags
-  preserved, `-` bullet lists, tables of links and images.
-- **Readable extraction** — boilerplate, ads, and navigation are stripped using
-  [Readability4J](https://github.com/dankito/Readability4J), the same engine the
-  original app wraps — but in-process instead of through a bridge.
-- **Automatic charset detection** — non-UTF-8 pages (GBK, Shift-JIS, ISO-8859…)
-  are decoded correctly.
-- **Consistent output** — every document gets a single `# Page Title` heading
-  followed by a plain-text `Source: <url>` line; headings in the page body that
-  duplicate the title are removed automatically (code blocks are never touched).
-- **Always responsive** — fetching, parsing, and conversion all run on background
-  dispatchers. The UI thread never blocks.
+> 💡 Markdowner is a native Kotlin rebuild of the open-source app [markdownr](https://github.com/sanzoghenzo/markdownr) — same great conversion format, rebuilt to be faster and ~10× smaller.
 
-### Preview
-- **Live Markdown rendering** with [Markwon](https://github.com/noties/Markwon) —
-  headings, lists, emphasis, links, code, and **remote images**, loaded
-  asynchronously.
-- Toggle between the raw Markdown text and the rendered preview.
+## ✨ Features
 
-### Saving and sharing
-- **Save as `.md`** — writes the converted document straight into your
-  **Downloads** folder (no permissions needed on Android 9+), with a toast
-  telling you exactly where it landed. Filenames are derived from the page
-  title and never overwrite existing files.
-- **Share** — standard Android share sheet, so you can send the Markdown to any
-  app; the page title travels as the subject, and your target app's own title
-  handling is respected.
-- **Share-to-convert** — share a URL from your browser into Markdowner and it
-  pre-fills and converts it immediately. No share sheet opens automatically.
+### 🔄 One-tap conversion
+- Paste a URL — or share one from any app — and Markdowner fetches the page and converts it into clean Markdown.
+- Articles come out tidy: ads, menus, and clutter are stripped; headings, lists, links, and code blocks are preserved.
+- Code snippets keep their language tags (```python, ```js, …).
+- Non-English pages work too — character encodings are detected automatically.
 
-### Recent conversions
-- The **10 most recent conversions** are kept and shown right below the URL bar
-  whenever the screen is idle — tap one to re-convert it, or clear the list with
-  one tap.
+### 👁️ Beautiful preview
+- See the rendered result before you save or share — **including images from the page**.
+- Or flip to the raw Markdown text with a single toggle.
 
-### Options (all persisted)
-- Include YAML **front matter** (`created`, `source`, `author`)
-- **Include images** in the converted page
-- Include the article **excerpt** as a blockquote
-- Toggle the **body** on/off (front matter / metadata only)
-- Show the rendered **preview** or the raw text
+### 💾 Save & share
+- Save any conversion as a `.md` file straight into your **Downloads** folder — a toast tells you exactly where it landed.
+- Share to any app — notes, editors, messaging — with the page title as the subject.
 
-### Design
-- **Material You / Monet** — colors follow your wallpaper automatically via
-  dynamic color; light and dark themes both fully supported, and switching your
-  system theme updates the app instantly.
-- Edge-to-edge layout with transparent status and navigation bars.
-- Themed splash screen featuring the app icon on your wallpaper-derived
-  background; adaptive launcher icon with a **monochrome layer** for Android 13+
-  themed icons.
+### 🕘 Recent conversions
+- Your last 10 pages stay one tap away, so re-converting a favorite page takes seconds.
 
-### Small by design
-- **~2.1 MB** release APK — no Flutter engine, no WebView, no bundlers; just
-  Kotlin, Material Components, OkHttp, Jsoup, Readability4J, CopyDown, and
-  Markwon, R8-minified with resource shrinking.
-- Release-only builds: every APK is R8-minified and installable. Versioning is
-  conventional — a semantic `versionName` (`1.2.0`), with `versionCode` derived
-  from it so newer versions always upgrade cleanly.
-- Privacy-first: no analytics, no tracking, no accounts. The only permission on
-  modern Android is network access.
+### 🎛️ Simple options
+- Include YAML **front matter** (`created`, `source`, `author`), the article **excerpt**, or **images**.
+- Toggle the body or the preview on and off — everything is remembered between launches.
 
-## Building
+### 🎨 Material You
+- Colors follow your wallpaper automatically, in both light and dark mode.
+- Themed app icon, themed splash screen, and an edge-to-edge design.
 
-Requirements: JDK 17 and Android SDK (platform 35).
+### 🔒 Private by design
+- No ads, no analytics, no accounts, no tracking. One permission: internet.
+
+## 📥 Installing
+
+1. Open the **[Actions](https://github.com/NielSync/Markdowner/actions)** tab and pick the newest **Build APK** run.
+2. Download the **`app-release`** artifact and install it on any Android 8.0+ device. That's it!
+
+Developers can also build it themselves:
 
 ```bash
 ./gradlew assembleRelease
 ```
 
-The APK lands in `app/build/outputs/apk/release/`. Every push to this
-repository triggers a GitHub Actions workflow that builds the release APK and
-publishes it as a downloadable artifact — check the **Actions** tab.
+## 🧰 Under the hood
 
-## Acknowledgments
+| | |
+|---|---|
+| Language | Kotlin |
+| UI toolkit | Material Components (Material 3) |
+| HTTP | OkHttp |
+| HTML parsing | Jsoup |
+| Article extraction | Readability4J |
+| HTML → Markdown | CopyDown |
+| Markdown rendering | Markwon |
 
-- [markdownr](https://github.com/sanzoghenzo/markdownr) — the original Flutter
-  app by [@sanzoghenzo](https://github.com/sanzoghenzo). Markdowner replicates
-  its converter output format (title heading, `Source:` line, front matter, and
-  the share-subject behavior) as a native rebuild.
-- [Readability4J](https://github.com/dankito/Readability4J),
-  [CopyDown](https://github.com/furstenheim/copy_down) (turndown port),
-  [Jsoup](https://jsoup.org/), [OkHttp](https://square.github.io/okhttp/),
-  [Markwon](https://github.com/noties/Markwon).
+## 🙌 Acknowledgments
+
+Markdowner is a **Kotlin rebuild of [markdownr](https://github.com/sanzoghenzo/markdownr)** by [@sanzoghenzo](https://github.com/sanzoghenzo) — thank you for the original idea and the conversion format this app follows.
