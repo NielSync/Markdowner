@@ -32,6 +32,7 @@
             android:elevation="6dp"
             style="@style/Widget.Markdowner.TextInputLayout.Url"
             android:hint="@string/url_hint"
+            app:endIconMode="clear_text"
             app:boxCornerRadiusTopStart="16dp"
             app:boxCornerRadiusTopEnd="16dp"
             app:boxCornerRadiusBottomStart="16dp"

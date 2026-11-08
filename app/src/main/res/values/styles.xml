@@ -12,4 +12,14 @@
     <style name="Widget.Markdowner.Toolbar" parent="Widget.Material3.Toolbar">
         <item name="android:background">?attr/colorSurfaceContainerHighest</item>
     </style>
+
+    <!-- About dialog: Material 3 theming with extra-rounded corners. -->
+    <style name="ThemeOverlay.Markdowner.AboutDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Markdowner.Dialog</item>
+    </style>
+
+    <style name="ShapeAppearance.Markdowner.Dialog" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">28dp</item>
+    </style>
 </resources>
