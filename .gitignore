@@ -9,3 +9,7 @@ build/
 .idea/
 *.iml
 .DS_Store
+
+# Agent/machine-local context files (per user project-hygiene policy: never commit)
+HANDOFF.md
+AGENTS.md
