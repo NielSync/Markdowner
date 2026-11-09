@@ -85,6 +85,7 @@ class MainActivity : AppCompatActivity() {
 
         binding.fabMain.setOnClickListener { toggleDial() }
         binding.fabConvert.setOnClickListener { closeDial(); convert() }
+        binding.fabSummarize.setOnClickListener { closeDial(); summarize() }
         binding.fabShare.setOnClickListener { closeDial(); share() }
         binding.fabSave.setOnClickListener { closeDial(); save() }
         binding.recentClear.setOnClickListener { clearRecents() }
@@ -103,6 +104,17 @@ class MainActivity : AppCompatActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         handleIntent(intent)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Settings may have changed while the SettingsActivity was open.
+        includeFrontMatter = prefs().getBoolean(KEY_FRONT_MATTER, false)
+        includeImages = prefs().getBoolean(KEY_IMAGES, true)
+        includeExcerpt = prefs().getBoolean(KEY_EXCERPT, false)
+        includeBody = prefs().getBoolean(KEY_BODY, true)
+        showPreview = prefs().getBoolean(KEY_PREVIEW, false)
+        updateMarkdown()
     }
 
     private fun prefs() = getSharedPreferences(PREFS, MODE_PRIVATE)
@@ -149,6 +161,46 @@ class MainActivity : AppCompatActivity() {
                 binding.progress.isVisible = false
             }
         }
+    }
+
+    private fun summarize() {
+        val a = article
+        if (a == null || a.content.isBlank()) {
+            toast("Convert a page first")
+            return
+        }
+        val provider = prefs().getString(KEY_PROVIDER, "gemini") ?: "gemini"
+        val config = SummarizerConfig(
+            provider = provider,
+            apiKey = prefs().getString(KEY_API_KEY, "").orEmpty(),
+            model = prefs().getString(KEY_MODEL, "").orEmpty()
+                .ifBlank { Summarizer.defaultModel(provider) },
+            baseUrl = prefs().getString(KEY_BASE_URL, "").orEmpty()
+                .ifBlank { Summarizer.defaultBaseUrl(provider) },
+        )
+        if (config.apiKey.isBlank()) {
+            toast(getString(R.string.need_api_key))
+            openSettings()
+            return
+        }
+        binding.progress.isVisible = true
+        lifecycleScope.launch {
+            try {
+                // Summarize the body text itself (no front matter/excerpt noise).
+                val source = a.assembleDocument(false, includeImages, false, true)
+                a.summary = Summarizer.summarize(config, source)
+                updateMarkdown()
+                toast(getString(R.string.summarize_toast))
+            } catch (e: Exception) {
+                toast("Summarize failed: ${e.message}")
+            } finally {
+                binding.progress.isVisible = false
+            }
+        }
+    }
+
+    private fun openSettings() {
+        startActivity(Intent(this, SettingsActivity::class.java))
     }
 
     private fun updateMarkdown() {
@@ -303,25 +355,15 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.menu_main, menu)
-        menu.findItem(R.id.action_front_matter).isChecked = includeFrontMatter
-        menu.findItem(R.id.action_image).isChecked = includeImages
-        menu.findItem(R.id.action_preview).isChecked = showPreview
-        menu.findItem(R.id.action_excerpt).isChecked = includeExcerpt
-        menu.findItem(R.id.action_body).isChecked = includeBody
         return true
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.action_front_matter -> toggleSetting(item, KEY_FRONT_MATTER) { includeFrontMatter = it }
-            R.id.action_image -> toggleSetting(item, KEY_IMAGES) { includeImages = it }
-            R.id.action_preview -> toggleSetting(item, KEY_PREVIEW) { showPreview = it }
-            R.id.action_excerpt -> toggleSetting(item, KEY_EXCERPT) { includeExcerpt = it }
-            R.id.action_body -> toggleSetting(item, KEY_BODY) { includeBody = it }
+            R.id.action_settings -> openSettings()
             R.id.action_about -> showAbout()
             else -> return super.onOptionsItemSelected(item)
         }
-        updateMarkdown()
         return true
     }
 
@@ -344,13 +386,6 @@ class MainActivity : AppCompatActivity() {
             .show()
     }
 
-    private fun toggleSetting(item: MenuItem, key: String, apply: (Boolean) -> Unit) {
-        val newValue = !item.isChecked
-        item.isChecked = newValue
-        apply(newValue)
-        prefs().edit().putBoolean(key, newValue).apply()
-    }
-
     companion object {
         private const val PREFS = "settings"
         private const val KEY_FRONT_MATTER = "includeFrontMatter"
@@ -360,5 +395,9 @@ class MainActivity : AppCompatActivity() {
         private const val KEY_PREVIEW = "showPreview"
         private const val KEY_RECENT = "recentUrls"
         private const val MAX_RECENTS = 10
+        private const val KEY_PROVIDER = "summarizeProvider"
+        private const val KEY_API_KEY = "summarizeApiKey"
+        private const val KEY_MODEL = "summarizeModel"
+        private const val KEY_BASE_URL = "summarizeBaseUrl"
     }
 }

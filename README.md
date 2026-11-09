@@ -21,6 +21,10 @@ Share a link from your browser, tap **Convert**, and get a distraction-free arti
 - Code snippets keep their language tags (```python, ```js, …).
 - Non-English pages work too — character encodings are detected automatically.
 
+### 🤖 AI summaries
+- Configure a **Gemini** or **OpenAI-compatible** API key in Settings, then summarize any converted page into a concise Markdown digest — a short overview plus the key bullet points.
+- The summary appears above the original content, so your saved and shared `.md` files carry it too.
+
 ### 👁️ Beautiful preview
 - See the rendered result before you save or share — **including images from the page**.
 - Or flip to the raw Markdown text with a single toggle.

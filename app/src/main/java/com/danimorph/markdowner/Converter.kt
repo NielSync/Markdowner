@@ -26,6 +26,10 @@ data class MarkdownArticle(
     val excerpt: String,
     val creationDate: String,
 ) {
+    /// Set when the user runs the AI summarizer; a "## Summary" section then
+    /// appears above the original content in the assembled document.
+    var summary: String? = null
+
     val frontMatter: String
         get() = "---\ncreated: $creationDate\nsource: $url\nauthor: $author\n---\n\n"
 
@@ -43,7 +47,8 @@ data class MarkdownArticle(
     ): String {
         val front = if (includeFrontMatter) frontMatter else ""
         val body = if (includeBody) {
-            if (includeImages) content else stripImages(content)
+            val base = if (includeImages) content else stripImages(content)
+            if (summary.isNullOrBlank()) base else "## Summary\n\n$summary\n\n---\n\n$base"
         } else ""
         val excerpt = if (includeExcerpt) excerptSection else ""
         return "$front# $title\n\n$sourceLinkSection$excerpt$body"

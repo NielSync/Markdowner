@@ -2,29 +2,8 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
-        android:id="@+id/action_front_matter"
-        android:checkable="true"
-        android:title="@string/action_front_matter"
-        app:showAsAction="never" />
-    <item
-        android:id="@+id/action_image"
-        android:checkable="true"
-        android:title="@string/action_image"
-        app:showAsAction="never" />
-    <item
-        android:id="@+id/action_preview"
-        android:checkable="true"
-        android:title="@string/action_preview"
-        app:showAsAction="never" />
-    <item
-        android:id="@+id/action_excerpt"
-        android:checkable="true"
-        android:title="@string/action_excerpt"
-        app:showAsAction="never" />
-    <item
-        android:id="@+id/action_body"
-        android:checkable="true"
-        android:title="@string/action_body"
+        android:id="@+id/action_settings"
+        android:title="@string/action_settings"
         app:showAsAction="never" />
     <item
         android:id="@+id/action_about"
