@@ -16,6 +16,8 @@
     <string name="section_summarize">Summarization (AI)</string>
     <string name="summarize_helper">Configure an AI provider to summarize converted pages. The key is stored on this device only.</string>
     <string name="provider_label">Provider</string>
+    <string name="endpoint_label">Endpoint URL</string>
+    <string name="endpoint_hint">Gemini example: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent — the API key is appended automatically. For OpenAI-style endpoints, /chat/completions is appended if missing.</string>
     <string name="api_key_label">API key</string>
     <string name="model_label">Model</string>
     <string name="base_url_label">Base URL</string>

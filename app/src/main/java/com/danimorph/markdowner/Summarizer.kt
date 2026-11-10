@@ -12,27 +12,19 @@ import java.io.IOException
 import java.util.concurrent.TimeUnit
 
 data class SummarizerConfig(
-    val provider: String, // "gemini" or "openai"
+    val endpoint: String,
     val apiKey: String,
     val model: String,
-    val baseUrl: String,
 )
 
 object Summarizer {
 
-    private const val GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/"
-    private const val OPENAI_DEFAULT_BASE = "https://api.openai.com/v1"
+    const val DEFAULT_ENDPOINT = "https://api.openai.com/v1/chat/completions"
 
     private val client = OkHttpClient.Builder()
         .connectTimeout(30, TimeUnit.SECONDS)
         .readTimeout(2, TimeUnit.MINUTES)
         .build()
-
-    fun defaultModel(provider: String): String =
-        if (provider == "openai") "gpt-4o-mini" else "gemini-2.0-flash"
-
-    fun defaultBaseUrl(provider: String): String =
-        if (provider == "openai") OPENAI_DEFAULT_BASE else ""
 
     suspend fun summarize(config: SummarizerConfig, articleMarkdown: String): String =
         withContext(Dispatchers.IO) {
@@ -47,21 +39,41 @@ object Summarizer {
                 - Output nothing except the summary itself.
             """.trimIndent()
             val fullPrompt = "$prompt\n\n---\n\n$articleMarkdown"
-            when (config.provider) {
-                "openai" -> openAi(config, fullPrompt)
-                else -> gemini(config, fullPrompt)
-            }.ifBlank { throw IOException("The model returned an empty response") }
+            val endpoint = resolveEndpoint(config.endpoint, config.apiKey)
+            val text = if (endpoint.contains(":generateContent")) {
+                gemini(endpoint, fullPrompt)
+            } else {
+                openAi(endpoint, config.apiKey, config.model, fullPrompt)
+            }
+            text.ifBlank { throw IOException("The model returned an empty response") }
         }
 
-    private fun gemini(config: SummarizerConfig, prompt: String): String {
+    /// One URL field covers every provider: Gemini URLs (containing
+    /// `:generateContent`) get the API key appended as ?key=; everything else
+    /// is treated as an OpenAI-compatible chat endpoint (/chat/completions is
+    /// appended when missing).
+    private fun resolveEndpoint(raw: String, apiKey: String): String {
+        val endpoint = raw.trim().trimEnd('/')
+        return when {
+            endpoint.contains(":generateContent") ->
+                if (endpoint.contains("?key=")) endpoint else "$endpoint?key=$apiKey"
+            endpoint.contains("generativelanguage.googleapis.com") ->
+                throw IOException(
+                    "Gemini endpoints must include the model name and ':generateContent'"
+                )
+            endpoint.endsWith("chat/completions") -> endpoint
+            else -> "$endpoint/chat/completions"
+        }
+    }
+
+    private fun gemini(endpoint: String, prompt: String): String {
         val body = JSONObject().put(
             "contents",
             JSONArray().put(
                 JSONObject().put("parts", JSONArray().put(JSONObject().put("text", prompt)))
             ),
         )
-        val url = "${GEMINI_ENDPOINT}${config.model}:generateContent?key=${config.apiKey}"
-        return post(url, body).let { json ->
+        return post(endpoint, body).let { json ->
             val candidates = json.optJSONArray("candidates")
                 ?: throw IOException(
                     "Gemini error: ${json.optJSONObject("error")?.optString("message") ?: "no candidates"}"
@@ -76,17 +88,16 @@ object Summarizer {
         }
     }
 
-    private fun openAi(config: SummarizerConfig, prompt: String): String {
+    private fun openAi(endpoint: String, apiKey: String, model: String, prompt: String): String {
         val body = JSONObject()
-            .put("model", config.model)
+            .put("model", model)
             .put(
                 "messages",
                 JSONArray().put(
                     JSONObject().put("role", "user").put("content", prompt)
                 ),
             )
-        val url = "${config.baseUrl.trimEnd('/')}/chat/completions"
-        return post(url, body, "Authorization" to "Bearer ${config.apiKey}").let { json ->
+        return post(endpoint, body, "Authorization" to "Bearer $apiKey").let { json ->
             val choices = json.optJSONArray("choices")
                 ?: throw IOException(
                     "API error: ${json.optJSONObject("error")?.optString("message") ?: "no choices"}"

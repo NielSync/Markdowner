@@ -169,14 +169,12 @@ class MainActivity : AppCompatActivity() {
             toast("Convert a page first")
             return
         }
-        val provider = prefs().getString(KEY_PROVIDER, "gemini") ?: "gemini"
         val config = SummarizerConfig(
-            provider = provider,
+            endpoint = prefs().getString(KEY_ENDPOINT, "").orEmpty()
+                .ifBlank { Summarizer.DEFAULT_ENDPOINT },
             apiKey = prefs().getString(KEY_API_KEY, "").orEmpty(),
             model = prefs().getString(KEY_MODEL, "").orEmpty()
-                .ifBlank { Summarizer.defaultModel(provider) },
-            baseUrl = prefs().getString(KEY_BASE_URL, "").orEmpty()
-                .ifBlank { Summarizer.defaultBaseUrl(provider) },
+                .ifBlank { "gpt-4o-mini" },
         )
         if (config.apiKey.isBlank()) {
             toast(getString(R.string.need_api_key))
@@ -395,9 +393,8 @@ class MainActivity : AppCompatActivity() {
         private const val KEY_PREVIEW = "showPreview"
         private const val KEY_RECENT = "recentUrls"
         private const val MAX_RECENTS = 10
-        private const val KEY_PROVIDER = "summarizeProvider"
+        private const val KEY_ENDPOINT = "summarizeEndpoint"
         private const val KEY_API_KEY = "summarizeApiKey"
         private const val KEY_MODEL = "summarizeModel"
-        private const val KEY_BASE_URL = "summarizeBaseUrl"
     }
 }

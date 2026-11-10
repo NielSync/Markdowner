@@ -43,7 +43,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="@string/summarize_helper"
+                android:text="@string/endpoint_hint"
                 android:textAppearance="?attr/textAppearanceBodySmall"
                 android:textColor="?attr/colorOnSurfaceVariant" />
 
@@ -52,13 +52,13 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                android:hint="@string/provider_label">
+                android:hint="@string/endpoint_label">
 
-                <com.google.android.material.textfield.MaterialAutoCompleteTextView
-                    android:id="@+id/providerInput"
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/endpointInput"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="none" />
+                    android:inputType="textUri" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
@@ -90,31 +90,6 @@
                     android:inputType="text" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/baseUrlLayout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                android:hint="@string/base_url_label"
-                android:visibility="gone">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/baseUrlInput"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="textUri" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <TextView
-                android:id="@+id/providerHint"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/gemini_hint"
-                android:textAppearance="?attr/textAppearanceBodySmall"
-                android:textColor="?attr/colorOnSurfaceVariant" />
-
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
@@ -129,36 +104,36 @@
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textColor="?attr/colorPrimary" />
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
-                android:id="@+id/switchFrontMatter"
+            <CheckBox
+                android:id="@+id/checkFrontMatter"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="@string/action_front_matter" />
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
-                android:id="@+id/switchImages"
+            <CheckBox
+                android:id="@+id/checkImages"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="@string/action_image" />
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
-                android:id="@+id/switchPreview"
+            <CheckBox
+                android:id="@+id/checkPreview"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="@string/action_preview" />
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
-                android:id="@+id/switchExcerpt"
+            <CheckBox
+                android:id="@+id/checkExcerpt"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="@string/action_excerpt" />
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
-                android:id="@+id/switchBody"
+            <CheckBox
+                android:id="@+id/checkBody"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
