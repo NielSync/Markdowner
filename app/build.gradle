@@ -7,16 +7,16 @@ plugins {
 // versionCode derives from it (major*10000 + minor*100 + patch), so any newer
 // version always installs as an upgrade. Rebuilds of the same version are
 // interchangeable, exactly like Play Store apps.
-def appVersionName = "1.4.2"
+def appVersionName = "1.4.3"
 def (appMajor, appMinor, appPatch) = appVersionName.tokenize('.').collect { it.toInteger() }
 def appVersionCode = appMajor * 10000 + appMinor * 100 + appPatch
 
 android {
-    namespace 'com.danimorph.markdowner'
+    namespace 'com.nielsync.markdowner'
     compileSdk 35
 
     defaultConfig {
-        applicationId "com.danimorph.markdowner"
+        applicationId "com.nielsync.markdowner"
         minSdk 26
         targetSdk 35
         versionCode appVersionCode

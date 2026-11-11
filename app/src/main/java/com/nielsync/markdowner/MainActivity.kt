@@ -1,4 +1,4 @@
-package com.danimorph.markdowner
+package com.nielsync.markdowner
 
 import android.Manifest
 import android.content.ContentValues
@@ -20,7 +20,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.WindowCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
-import com.danimorph.markdowner.databinding.ActivityMainBinding
+import com.nielsync.markdowner.databinding.ActivityMainBinding
 import com.google.android.material.color.DynamicColors
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder

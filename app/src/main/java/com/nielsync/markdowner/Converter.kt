@@ -1,4 +1,4 @@
-package com.danimorph.markdowner
+package com.nielsync.markdowner
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

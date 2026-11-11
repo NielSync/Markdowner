@@ -1,11 +1,11 @@
-package com.danimorph.markdowner
+package com.nielsync.markdowner
 
 import android.os.Bundle
 import android.view.MenuItem
 import android.widget.CheckBox
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
-import com.danimorph.markdowner.databinding.ActivitySettingsBinding
+import com.nielsync.markdowner.databinding.ActivitySettingsBinding
 import com.google.android.material.color.DynamicColors
 import com.google.android.material.textfield.TextInputEditText
 
