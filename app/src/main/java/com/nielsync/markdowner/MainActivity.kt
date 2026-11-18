@@ -12,6 +12,7 @@ import android.provider.MediaStore
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
+import android.view.ViewGroup
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -73,6 +74,8 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         setSupportActionBar(binding.toolbar)
+        // Hidden: long-pressing the toolbar title resets the screen (home).
+        binding.toolbar.post { attachTitleLongPress() }
 
         includeFrontMatter = prefs().getBoolean(KEY_FRONT_MATTER, false)
         includeImages = prefs().getBoolean(KEY_IMAGES, true)
@@ -341,11 +344,16 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun sanitizeFileName(title: String): String {
-        val base = title.replace(Regex("[^a-zA-Z0-9 ._-]"), "")
+        // Derived exactly from the page title: dashes and characters that are
+        // invalid in file names are removed; everything else (including
+        // spaces and accented letters) is kept as-is.
+        val base = title.replace("-", "")
+            .replace(Regex("[\\\\/:*?\"<>|]"), "")
+            .replace(Regex("\\s+"), " ")
             .trim()
-            .replace(Regex("\\s+"), "-")
+            .trimEnd('.')
             .ifEmpty { "converted-page" }
-        return base.take(60) + ".md"
+        return base.take(100) + ".md"
     }
 
     private fun toast(message: String) =
@@ -363,6 +371,30 @@ class MainActivity : AppCompatActivity() {
             else -> return super.onOptionsItemSelected(item)
         }
         return true
+    }
+
+    /// Hidden feature: long-pressing the "Markdowner" toolbar title acts as a
+    /// home button — resets the screen to its initial empty state.
+    private fun attachTitleLongPress() {
+        fun scan(view: View) {
+            if (view is ViewGroup) {
+                for (i in 0 until view.childCount) scan(view.getChildAt(i))
+            }
+            if (view is TextView && view.text == getString(R.string.app_name)) {
+                view.setOnLongClickListener { clearScreen(); true }
+            }
+        }
+        scan(binding.toolbar)
+    }
+
+    private fun clearScreen() {
+        closeDial()
+        article = null
+        markdown = ""
+        binding.urlInput.setText("")
+        binding.markdownView.text = ""
+        updateEmptyState()
+        toast("Screen cleared")
     }
 
     private fun showAbout() {
