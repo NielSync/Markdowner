@@ -9,8 +9,10 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.provider.MediaStore
+import android.view.HapticFeedbackConstants
 import android.view.Menu
 import android.view.MenuItem
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
@@ -40,6 +42,7 @@ class MainActivity : AppCompatActivity() {
     private var article: MarkdownArticle? = null
     private var markdown = ""
     private var dialOpen = false
+    private var titleHoldRunnable: Runnable? = null
     private val recents = mutableListOf<String>()
 
     // Legacy (Android 8.x) save path needs a runtime storage permission.
@@ -373,15 +376,36 @@ class MainActivity : AppCompatActivity() {
         return true
     }
 
-    /// Hidden feature: long-pressing the "Markdowner" toolbar title acts as a
-    /// home button — resets the screen to its initial empty state.
+    /// Hidden feature: pressing and holding the "Markdowner" toolbar title for
+    /// 1 second acts as a home button — resets the screen to its initial empty
+    /// state. The 1-second threshold (with a haptic tick at activation) guards
+    /// against accidental taps; short taps do nothing.
     private fun attachTitleLongPress() {
+        val holdThresholdMillis = 1000L
         fun scan(view: View) {
             if (view is ViewGroup) {
                 for (i in 0 until view.childCount) scan(view.getChildAt(i))
             }
             if (view is TextView && view.text == getString(R.string.app_name)) {
-                view.setOnLongClickListener { clearScreen(); true }
+                view.setOnTouchListener { titleView, event ->
+                    when (event.actionMasked) {
+                        MotionEvent.ACTION_DOWN -> {
+                            val trigger = Runnable {
+                                titleView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+                                clearScreen()
+                            }
+                            titleHoldRunnable = trigger
+                            titleView.postDelayed(trigger, holdThresholdMillis)
+                            true
+                        }
+                        MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                            titleHoldRunnable?.let { titleView.removeCallbacks(it) }
+                            titleHoldRunnable = null
+                            true
+                        }
+                        else -> true
+                    }
+                }
             }
         }
         scan(binding.toolbar)
