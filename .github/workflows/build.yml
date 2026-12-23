@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: build-apk-${{ github.ref }}
@@ -57,12 +57,24 @@ jobs:
           "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK"
           ls -lh "$APK"
 
-      # Uploads the built APK file itself, with no extra zip step in the workflow.
-      # Artifact is named after the app's package id.
-      - name: Upload release APK artifact
-        uses: actions/upload-artifact@v4
+      # GitHub always zips Actions artifacts, so a direct .apk download is
+      # only possible as a Release asset. This names the file after the app,
+      # Markdowner.apk, and publishes it to the rolling "latest" release on
+      # every run (all future runs included; the tag is not versioned).
+      - name: Rename APK to app name
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk Markdowner.apk
+          ls -lh Markdowner.apk
+
+      - name: Publish Markdowner.apk as Release asset
+        uses: softprops/action-gh-release@v2
         with:
-          name: com.nielsync.markdowner
-          path: app/build/outputs/apk/release/app-release.apk
-          if-no-files-found: error
-          retention-days: 30
+          tag_name: latest
+          name: Latest build
+          body: |
+            Rolling release build of Markdowner, updated on every successful
+            Build APK run. Download Markdowner.apk below — it installs
+            directly (signed with the debug key for testing/sideloading).
+          files: Markdowner.apk
+          prerelease: true
+          fail_on_unmatched_files: true
