@@ -11,6 +11,14 @@ def appVersionName = "1.4.5"
 def (appMajor, appMinor, appPatch) = appVersionName.tokenize('.').collect { it.toInteger() }
 def appVersionCode = appMajor * 10000 + appMinor * 100 + appPatch
 
+// Real release keystore is optional: CI supplies these via env vars from
+// secrets, and without them the release build falls back to the debug key.
+def releaseStoreFile = System.getenv('RELEASE_STORE_FILE')
+def releaseStorePassword = System.getenv('RELEASE_STORE_PASSWORD')
+def releaseKeyAlias = System.getenv('RELEASE_KEY_ALIAS')
+def releaseKeyPassword = System.getenv('RELEASE_KEY_PASSWORD')
+def hasReleaseKeystore = releaseStoreFile && releaseStorePassword && releaseKeyAlias && releaseKeyPassword
+
 android {
     namespace 'com.nielsync.markdowner'
     compileSdk 35
@@ -21,6 +29,17 @@ android {
         targetSdk 35
         versionCode appVersionCode
         versionName appVersionName
+    }
+
+    signingConfigs {
+        if (hasReleaseKeystore) {
+            release {
+                storeFile file(releaseStoreFile)
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+            }
+        }
     }
 
     buildFeatures {
@@ -43,8 +62,9 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             // arm64-v8a only (mandatory release rule); debug builds stay unrestricted.
             ndk { abiFilters += "arm64-v8a" }
-            // Signed with the debug key so the APK is installable for testing.
-            signingConfig signingConfigs.debug
+            // Release keystore when provided, debug key otherwise so the APK
+            // is always signed and installable for sideloading/testing.
+            signingConfig hasReleaseKeystore ? signingConfigs.release : signingConfigs.debug
         }
     }
 
